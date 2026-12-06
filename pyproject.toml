@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "frostmax-lcd"
+version = "1.0.0"
+description = "Linux driver and settings app for the Rosewill Frostmax 240 LCD (GAMDIAS ZeusCast) AIO cooler screen"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "pyserial>=3.5",
+    "psutil>=5.9",
+    "nvidia-ml-py>=12",
+    "pillow>=10.1",
+    "numpy>=1.24",
+    "tomli-w>=1.0",
+    "PySide6-Essentials>=6.5",
+]
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Hardware :: Hardware Drivers",
+    "Environment :: X11 Applications :: Qt",
+]
+
+[project.urls]
+Homepage = "https://github.com/RobAdk/Frostmax-240-LCD"
+Issues = "https://github.com/RobAdk/Frostmax-240-LCD/issues"
+
+[project.scripts]
+frostmax-lcd = "frostmax_lcd.daemon:main"
+frostmax-lcd-test = "frostmax_lcd.test_screen:main"
+
+[project.gui-scripts]
+frostmax-lcd-settings = "frostmax_lcd.settings:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,8 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+# Decompiled vendor code: reference only, never publish
+decompiled/

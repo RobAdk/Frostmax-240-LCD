@@ -1,0 +1,6 @@
+# Rosewill Frostmax 240 LCD cooler screen (GAMDIAS ZeusCast OEM), USB 1b80:b556.
+# - TAG+="uaccess": the user logged in at the desktop may open the screen's
+#   serial port, without being in the dialout/uucp group.
+# - ID_MM_DEVICE_IGNORE: stop ModemManager from probing it as a modem.
+ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="1b80", ATTR{idProduct}=="b556", ENV{ID_MM_DEVICE_IGNORE}="1"
+ACTION=="add|change", SUBSYSTEM=="tty", ATTRS{idVendor}=="1b80", ATTRS{idProduct}=="b556", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"

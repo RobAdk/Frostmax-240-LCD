@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Frostmax 240 LCD
+GenericName=Cooler screen settings
+Comment=Settings for the Rosewill Frostmax 240 LCD cooler screen
+Exec=@BIN@/frostmax-lcd-settings
+Icon=video-display
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=rosewill;gamdias;zeuscast;aio;cooler;lcd;

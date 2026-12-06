@@ -1,0 +1,11 @@
+[Unit]
+Description=Frostmax 240 LCD screen driver
+
+[Service]
+ExecStart=@BIN@/frostmax-lcd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+# start when you log in
+WantedBy=default.target

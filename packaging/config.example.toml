@@ -1,0 +1,43 @@
+# Frostmax 240 LCD settings: ~/.config/frostmax-lcd/config.toml
+# Easiest to change with the settings window ("Frostmax 240 LCD" in the app menu).
+# Hand edits work too and are picked up within a second, no restart needed.
+# Paths may start with ~ for your home folder.
+
+brightness = 100          # 0-100; stored in the screen only when it changes
+rotation = "normal"       # "normal" or "180"
+
+# Which screens to show. Several = take turns, switch_seconds each.
+# Choose from: "stats", "gallery", "clock", "note"
+modes = ["stats"]
+switch_seconds = 30
+video_fps = 20            # for videos and GIFs; the screen manages about 25
+
+[stats]
+# 1 to 6 tiles: cpu_temp, cpu_usage, cpu_freq, gpu_temp, gpu_usage, gpu_mem,
+# ram_usage, or "fan:<chip>:<n>" (needs a fan driver, see README)
+tiles = ["cpu_temp", "cpu_usage", "gpu_temp", "gpu_usage"]
+interval = 2.0            # seconds between sensor readings
+background_source = "none"  # "none", "file" (below), or "gallery" = whatever [gallery] shows
+background = ""           # picture, GIF or video behind the tiles, for "file"
+tile_opacity = 80         # 0-100 %, how solid the tiles are over a background
+
+[gallery]
+source = "slideshow"      # "slideshow" = the folder below, "single" = just `file`
+file = ""                 # picture, GIF or video for "single" (GIFs/videos loop)
+folder = "~/Pictures"     # photos, GIFs and videos in this folder, name order
+seconds = 10              # per photo/GIF; videos play to the end
+shuffle = false
+fit = "fill"              # "fill" = crop to fill the screen, "fit" = black bars
+
+[clock]
+hour24 = true
+show_seconds = false
+show_calendar = true
+background = ""
+
+[note]
+text = "Hello from Linux!"
+size = 40                 # shrinks automatically if the text doesn't fit
+color = "#ffffff"
+bg_color = "#101420"
+background = ""           # picture/GIF/video instead of bg_color
