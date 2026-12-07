@@ -7,6 +7,7 @@ SAFETY: every command packet goes through _send_cmd(), which refuses any
 command byte not in ALLOWED_COMMANDS. In particular 0x80 (firmware update)
 can never be sent from this code.
 """
+import os
 import random
 import re
 import time
@@ -43,6 +44,22 @@ def find_port():
         if p.vid == VID and p.pid == PID:
             return p.device
     return None
+
+
+def usb_speed(port):
+    """USB link speed of the screen in Mbit/s (480 = USB 2.0), or None if unknown.
+
+    The screen normally runs at 480. After a bad power-up (seen on the first
+    boot after a BIOS update) it can come up at 12 (USB 1.1): it then accepts
+    frames but stays black until the PC is fully powered off.
+    """
+    tty = os.path.basename(port)
+    try:
+        iface = os.path.realpath(f"/sys/class/tty/{tty}/device")   # .../3-12.4:1.0
+        with open(os.path.join(os.path.dirname(iface), "speed")) as f:
+            return float(f.read().strip())
+    except (OSError, ValueError):
+        return None
 
 
 def image_to_rgb565(img):

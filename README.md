@@ -102,6 +102,10 @@ that file by hand; every option is explained in
 
 - **Nothing on the screen**: run `systemctl --user status frostmax-lcd` and
   `journalctl --user -u frostmax-lcd -n 30`.
+- **Screen stays black, log says "running at USB 12 Mbit/s"**: the screen
+  powered up badly (seen after a BIOS update) and fell back to USB 1.1. Shut
+  down, switch the PC off at the power supply for a few seconds, and start it
+  again. A normal reboot doesn't cut USB power, so it won't help.
 - **"screen not found"**: `lsusb | grep 1b80` should list `1b80:b556`. If not,
   check the cooler's USB cable to the motherboard's USB 2.0 header.
 - **"Permission denied" on /dev/ttyACM0**: the udev rule isn't installed (run

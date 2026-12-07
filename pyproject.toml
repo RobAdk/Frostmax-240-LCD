@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frostmax-lcd"
-version = "1.0.0"
+version = "1.0.1"
 description = "Linux driver and settings app for the Rosewill Frostmax 240 LCD (GAMDIAS ZeusCast) AIO cooler screen"
 readme = "README.md"
 license = "MIT"

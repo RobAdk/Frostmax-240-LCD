@@ -225,6 +225,11 @@ def main():
             dev.open()
             info = dev.handshake()
             log.info("connected on %s (%s, fw byte 0x%02X)", port, info["resolution"], info["fw_byte"])
+            speed = lcd.usb_speed(port)
+            if speed is not None and speed < 480:
+                log.warning("screen is running at USB %g Mbit/s instead of 480; it may stay "
+                            "black. Shut down and power the PC off fully, then start it again "
+                            "(a normal reboot is not enough)", speed)
             apply_settings(dev, watcher.cfg)
             run_session(dev, watcher, sensors)
             if stop.is_set():
